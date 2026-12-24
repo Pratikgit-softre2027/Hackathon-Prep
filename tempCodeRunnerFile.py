@@ -1,22 +1,44 @@
+import streamlit as st
 import requests
 
-# ১. ফ্রি পাবলিক API থেকে র‍্যান্ডম জোক (Joke) আনা
-print("--- ১. API থেকে ডেটা আনা হচ্ছে ---")
-url = "https://appspot.com"
-response = requests.get(url)
+# App Title and Subtitle
+st.title("🌦️ Advanced Live Weather App")
+st.write("Enter any city name below to get detailed real-time weather updates!")
 
-if response.status_code == 200:
-    data = response.json()
-    print(f"Setup: {data['setup']}")
-    print(f"Punchline: {data['punchline']}\n")
-else:
-    print("API থেকে ডেটা আনতে সমস্যা হয়েছে!\n")
+# User Input Box
+city = st.text_input("City Name", "Asansol")
 
-# ২. আসানসোলের লাইভ আবহাওয়া (Weather) দেখা
-print("--- ২. লাইভ আবহাওয়া তথ্য ---")
-city = "Asansol"
-weather_url = f"https://wttr.in{city}?format=3"
-weather_response = requests.get(weather_url)
-
-if weather_response.status_code == 200:
-    print(f"আজকের আবহাওয়া: {weather_response.text}")
+# Action Button
+if st.button("Check Weather"):
+    if city:
+        weather_domain = "wttr." + "in"
+        # ?format=j1 ব্যবহার করলে বিস্তারিত সব তথ্য JSON আকারে পাওয়া যায়
+        url = f"https://{weather_domain}/{city}?format=j1"
+        
+        try:
+            response = requests.get(url, timeout=10)
+            if response.status_code == 200:
+                data = response.json()
+                current = data['current_condition'][0]
+                
+                # বিস্তারিত তথ্যগুলো বের করা
+                temp_c = current['temp_C']
+                feels_like = current['FeelsLikeC']
+                humidity = current['humidity']
+                wind_kmph = current['windspeedKmph']
+                condition = current['weatherDesc'][0]['value']
+                
+                st.subheader(f"📍 Current Weather in {city.title()}: {condition}")
+                
+                # ৩টি সুন্দর কলামে তথ্যগুলো দেখানো
+                col1, col2, col3 = st.columns(3)
+                col1.metric("🌡️ Temperature", f"{temp_c} °C", f"Feels like {feels_like} °C")
+                col2.metric("💧 Humidity", f"{humidity}%")
+                col3.metric("💨 Wind Speed", f"{wind_kmph} km/h")
+                
+            else:
+                st.error("City not found! Please check the spelling and try again.")
+        except Exception:
+            st.error("Connection error! Please check your internet and try again.")
+    else:
+        st.warning("Please enter a city name first!")
