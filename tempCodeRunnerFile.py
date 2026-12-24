@@ -1,20 +1,22 @@
-hackathon_team = [
-    {"name": "Himanshu", "role": "Data Science & Backend"},
-    {"name": "Rahul", "role": "Frontend & UI"},
-    {"name": "Ananya", "role": "Pitching & Design"}
-]
+import requests
 
-# ২. ফাংশন (Function) তৈরি করা
-def show_team_details(team):
-    print("--- Hackathon Team Roster ---")
-    for member in team:
-        print(f"Name: {member['name']} | Role: {member['role']}")
+# ১. ফ্রি পাবলিক API থেকে র‍্যান্ডম জোক (Joke) আনা
+print("--- ১. API থেকে ডেটা আনা হচ্ছে ---")
+url = "https://appspot.com"
+response = requests.get(url)
 
-# ফাংশন কল করা
-show_team_details(hackathon_team)
+if response.status_code == 200:
+    data = response.json()
+    print(f"Setup: {data['setup']}")
+    print(f"Punchline: {data['punchline']}\n")
+else:
+    print("API থেকে ডেটা আনতে সমস্যা হয়েছে!\n")
 
-# ৩. নতুন মেম্বার যোগ করা (Li
-new_member = {"name": "Sneha", "role": "Testing & Research"}
-hackathon_team.append(new_member)
+# ২. আসানসোলের লাইভ আবহাওয়া (Weather) দেখা
+print("--- ২. লাইভ আবহাওয়া তথ্য ---")
+city = "Asansol"
+weather_url = f"https://wttr.in{city}?format=3"
+weather_response = requests.get(weather_url)
 
-print(f"\nTotal Team Members: {len(hackathon_team)}")
+if weather_response.status_code == 200:
+    print(f"আজকের আবহাওয়া: {weather_response.text}")
