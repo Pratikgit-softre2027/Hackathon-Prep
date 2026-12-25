@@ -43,3 +43,16 @@ if st.button("Check Weather"):
     else:
         st.warning("Please enter a city name first!")
 
+# --- Feedback and Rating Section ---
+st.divider()
+st.subheader("⭐ Rate & Give Feedback")
+st.write("How was your experience using this app? Let us know!")
+
+# Quick Star Rating inside the app
+rating = st.feedback("stars")
+if rating is not None:
+    st.success(f"Thank you for rating us {rating + 1} out of 5 stars! 🎉")
+
+# Google Form Button for detailed feedback
+google_form_link = "https://docs.google.com/forms/d/e/1FAIpQLSd1b1eXfNiSTiyxGyVQEeMfbVlbUpAi6AV6vrVcFpFU7Wgyqw/viewform?usp=dialog"
+st.link_button("📝 Write Detailed Feedback", google_form_link)
